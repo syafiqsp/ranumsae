@@ -186,9 +186,34 @@
   .wa-melayang svg{width:30px;height:30px}
   .wa-melayang::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;z-index:-1;animation:denyut 2.4s 2s ease-out infinite}
 
+  /* Untuk siapa */
+  .siapa{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .siapa .k{position:relative;border-radius:26px;padding:40px 38px;overflow:hidden;background:#fff;border:1px solid var(--garis);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+  .siapa .k:hover{transform:translateY(-6px);box-shadow:var(--bayang)}
+  .siapa .k.gelap{background:var(--hijau-tua);color:#fff;border-color:var(--hijau-tua)}
+  .siapa .k .tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:var(--krem-2);color:var(--hijau)}
+  .siapa .k.gelap .tag{background:var(--emas);color:var(--hijau-tua)}
+  .siapa h3{font-size:30px;margin:18px 0 12px;color:var(--hijau-tua)}
+  .siapa .k.gelap h3{color:#fff}
+  .siapa p{color:var(--abu)}
+  .siapa .k.gelap p{color:#C3D5C5}
+  .siapa ul{list-style:none;margin:20px 0 26px;display:grid;gap:10px}
+  .siapa li{display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:15.5px}
+  .siapa li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--emas) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23122B1A' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+  .siapa .btn-garis{color:var(--hijau);border:1.5px solid var(--hijau)}
+  .siapa .btn-garis:hover{background:var(--hijau);color:#fff;transform:translateY(-2px)}
+
+  /* Bilah progres */
+  .progres{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--emas);transform-origin:0 50%;transform:scaleX(0);z-index:40}
+
   /* Animasi gulir */
   .js .ungkap{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--tunda,0s)}
   .js .ungkap.tampil{opacity:1;transform:none}
+  .js .grid-foto figure.tirai{opacity:1;transform:none;clip-path:inset(100% 0 0 0 round var(--r));transition:clip-path 1.1s var(--ease);transition-delay:var(--tunda,0s)}
+  .js .grid-foto figure.tirai img{transform:scale(1.18);transition:transform 1.6s var(--ease)}
+  .js .grid-foto figure.tirai.tampil{clip-path:inset(0 0 0 0 round var(--r))}
+  .js .grid-foto figure.tirai.tampil img{transform:scale(1)}
+  .js .grid-foto figure.tirai.tampil:hover img{transform:scale(1.06)}
 
   @keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
   @keyframes naik{to{opacity:1;transform:none}}
@@ -200,9 +225,12 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
     .js .ungkap{opacity:1;transform:none}
+    .js .grid-foto figure.tirai{clip-path:none}
+    .js .grid-foto figure.tirai img{transform:none}
   }
 
   @media (max-width:960px){
+    .siapa{grid-template-columns:1fr}
     nav .menu a:not(.btn){display:none}
     .kartu3{grid-template-columns:1fr}
     .langkah{grid-template-columns:1fr 1fr}
@@ -226,12 +254,14 @@
     .hero .isi{padding-bottom:70px}
     .hero::after{background:linear-gradient(0deg,rgba(18,43,26,.95) 0%,rgba(18,43,26,.55) 55%,rgba(18,43,26,.2) 100%)}
     .harga-kartu .k{padding:30px 26px}
+    .siapa .k{padding:30px 26px}
   }
 </style>
 </head>
 <body>
 <script>document.documentElement.className+=" js"</script>
 
+<div class="progres" id="progres"></div>
 <nav id="nav">
   <div class="wrap">
     <a class="merek" href="#atas"><img src="img/logo.svg" alt="">Ranum Sae</a>
@@ -240,6 +270,7 @@
       <a href="#galeri">Galeri</a>
       <a href="#pesan">Cara pesan</a>
       <a href="#harga">Harga</a>
+      <a href="https://syafiqsp.github.io/ranumsae/">Semua produk</a>
       <a class="btn btn-emas" href="https://wa.me/6285781802382">Pesan sekarang</a>
     </div>
   </div>
@@ -268,9 +299,9 @@
 
 <div class="angka">
   <div class="wrap">
-    <div class="item ungkap"><div class="nilai">14%+</div><div class="label">Brix rata-rata</div></div>
-    <div class="item ungkap" style="--tunda:.1s"><div class="nilai">±1,5 kg</div><div class="label">Berat rata-rata per butir</div></div>
-    <div class="item ungkap" style="--tunda:.2s"><div class="nilai">±1 bulan</div><div class="label">Masa simpan</div></div>
+    <div class="item ungkap"><div class="nilai" data-hitung="14" data-akhir="%+">14%+</div><div class="label">Brix rata-rata</div></div>
+    <div class="item ungkap" style="--tunda:.1s"><div class="nilai" data-hitung="1.5" data-awal="±" data-akhir=" kg">±1,5 kg</div><div class="label">Berat rata-rata per butir</div></div>
+    <div class="item ungkap" style="--tunda:.2s"><div class="nilai" data-hitung="1" data-awal="±" data-akhir=" bulan">±1 bulan</div><div class="label">Masa simpan</div></div>
     <div class="item ungkap" style="--tunda:.3s"><div class="nilai">Sleman</div><div class="label">Dari greenhouse kami</div></div>
   </div>
 </div>
@@ -310,10 +341,10 @@
       <p>Setiap butir dirawat di greenhouse, dipanen, lalu disiapkan untuk Anda.</p>
     </div>
     <div class="grid-foto">
-      <figure class="lebar ungkap"><img src="img/foto-panen.jpg" alt="Panen melon Kirin ke keranjang biru"><figcaption><b>Dipanen langsung</b><small>Dipetik dari rak hidroponik</small></figcaption></figure>
-      <figure class="tinggi ungkap" style="--tunda:.12s"><img src="img/foto-belah.jpg" alt="Melon Kirin dibelah, daging buah berwarna salmon"><figcaption><b>Daging buah</b><small>Salmon, renyah, dan manis</small></figcaption></figure>
-      <figure class="ungkap" style="--tunda:.06s"><img src="img/foto-tumpuk.jpg" alt="Melon Kirin tertata dalam keranjang" style="object-position:center 35%"><figcaption><b>Siap kirim</b><small>Disortir sebelum dikemas</small></figcaption></figure>
-      <figure class="ungkap" style="--tunda:.18s"><img src="img/foto-kebun.jpg" alt="Melon Kirin dipegang di area kebun" style="object-position:center 40%"><figcaption><b>Dari kebun kami</b><small>Ukuran rata-rata ±1,5 kg</small></figcaption></figure>
+      <figure class="lebar tirai"><img src="img/foto-panen.jpg" alt="Panen melon Kirin ke keranjang biru"><figcaption><b>Dipanen langsung</b><small>Dipetik dari rak hidroponik</small></figcaption></figure>
+      <figure class="tinggi tirai" style="--tunda:.12s"><img src="img/foto-belah.jpg" alt="Melon Kirin dibelah, daging buah berwarna salmon"><figcaption><b>Daging buah</b><small>Salmon, renyah, dan manis</small></figcaption></figure>
+      <figure class="tirai" style="--tunda:.06s"><img src="img/foto-tumpuk.jpg" alt="Melon Kirin tertata dalam keranjang" style="object-position:center 35%"><figcaption><b>Siap kirim</b><small>Disortir sebelum dikemas</small></figcaption></figure>
+      <figure class="tirai" style="--tunda:.18s"><img src="img/foto-kebun.jpg" alt="Melon Kirin dipegang di area kebun" style="object-position:center 40%"><figcaption><b>Dari kebun kami</b><small>Ukuran rata-rata ±1,5 kg</small></figcaption></figure>
     </div>
   </div>
 </section>
@@ -349,6 +380,40 @@
       <div class="ungkap" style="--tunda:.1s"><b>02</b><h3>Konfirmasi</h3><p>Kami konfirmasi ketersediaan dan jadwal dalam 1 x 24 jam.</p></div>
       <div class="ungkap" style="--tunda:.2s"><b>03</b><h3>Dikemas</h3><p>Buah dikemas dalam kardus dan diserahkan sesuai jadwal.</p></div>
       <div class="ungkap" style="--tunda:.3s"><b>04</b><h3>Pembayaran</h3><p>Lunas untuk pesanan pertama. Pelanggan tetap bisa memakai termin.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="siapa">
+  <div class="wrap">
+    <div class="judul tengah ungkap">
+      <div class="eyebrow">Untuk siapa</div>
+      <h2>Untuk usaha dan untuk rumah</h2>
+      <p>Satu kualitas buah, dua cara memesan.</p>
+    </div>
+    <div class="siapa">
+      <div class="k gelap ungkap">
+        <span class="tag">HOREKA</span>
+        <h3>Hotel, restoran, dan kafe</h3>
+        <p>Pasokan Melon Kirin untuk menu, sajian buah, dan acara.</p>
+        <ul>
+          <li>Sampel 2 butir (sekitar 3 kg) seharga Rp110.000</li>
+          <li>Biaya sampel bisa diperhitungkan ke pesanan pertama</li>
+          <li>Termin 7 hari untuk pelanggan tetap, maksimal 14 hari</li>
+        </ul>
+        <a class="btn btn-emas" href="https://wa.me/6285781802382?text=Halo%20Ranum%20Sae%2C%20saya%20mau%20minta%20sampel%20Melon%20Kirin%20untuk%20usaha%20saya.">Minta sampel</a>
+      </div>
+      <div class="k ungkap" style="--tunda:.12s">
+        <span class="tag">Pembeli langsung</span>
+        <h3>Keluarga, bingkisan, dan acara</h3>
+        <p>Pesan satu atau beberapa butir untuk dinikmati di rumah atau dijadikan bingkisan.</p>
+        <ul>
+          <li>Pesanan kecil diterima</li>
+          <li>Ambil sendiri di Umbulmartani, Sleman, atau diantar kurir</li>
+          <li>Bayar lewat transfer bank atau QRIS</li>
+        </ul>
+        <a class="btn btn-garis" href="https://wa.me/6285781802382?text=Halo%20Ranum%20Sae%2C%20saya%20mau%20pesan%20Melon%20Kirin.">Pesan sekarang</a>
+      </div>
     </div>
   </div>
 </section>
@@ -419,10 +484,36 @@
   function cekNav(){ nav.classList.toggle('solid', window.scrollY>40); }
   cekNav(); window.addEventListener('scroll',cekNav,{passive:true});
 
+  var bar=document.getElementById('progres'), latar=document.querySelector('.hero .latar');
+  var tenang=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function gulir(){
+    var h=document.documentElement.scrollHeight-innerHeight;
+    bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';
+    if(!tenang && scrollY<innerHeight){ latar.style.translate='0 '+(scrollY*0.25)+'px'; }
+  }
+  gulir(); window.addEventListener('scroll',gulir,{passive:true});
+
+  function hitung(n){
+    var tujuan=parseFloat(n.dataset.hitung), des=(n.dataset.hitung.split('.')[1]||'').length;
+    var awal=n.dataset.awal||'', akhir=n.dataset.akhir||'', t0=null, lama=1400;
+    if(tenang) return;
+    function langkah(t){
+      if(!t0) t0=t; var k=Math.min((t-t0)/lama,1), e=1-Math.pow(1-k,3);
+      n.textContent=awal+(tujuan*e).toFixed(des).replace('.',',')+akhir;
+      if(k<1) requestAnimationFrame(langkah);
+    }
+    requestAnimationFrame(langkah);
+  }
+
   var el=document.querySelectorAll('.ungkap');
+  var grid=document.querySelector('.grid-foto');
+  if('IntersectionObserver' in window){
+    var iog=new IntersectionObserver(function(en){ if(en[0].isIntersecting){ grid.querySelectorAll('.tirai').forEach(function(f){f.classList.add('tampil')}); iog.disconnect(); } },{threshold:.1});
+    iog.observe(grid);
+  } else { grid.querySelectorAll('.tirai').forEach(function(f){f.classList.add('tampil')}); }
   if(!('IntersectionObserver' in window)){ el.forEach(function(e){e.classList.add('tampil')}); return; }
   var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('tampil'); io.unobserve(en.target); } });
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('tampil'); en.target.querySelectorAll('[data-hitung]').forEach(hitung); io.unobserve(en.target); } });
   },{threshold:.15,rootMargin:'0px 0px -40px 0px'});
   el.forEach(function(e){ io.observe(e); });
 })();
