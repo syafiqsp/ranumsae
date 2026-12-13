@@ -1,0 +1,34 @@
+{
+  "catatan": "Ubah status menjadi Tersedia, Pre-order, atau Habis. Hanya pakai data yang sudah dicek sendiri. Harga tidak ditampilkan di halaman ini.",
+  "kontak": {
+    "wa": "6285781802382",
+    "wa_tampil": "0857-8180-2382",
+    "instagram": "ranumsae.yk"
+  },
+  "produk": [
+    {
+      "id": "WS-001",
+      "lini": "WohSae",
+      "nama": "Melon Kirin premium hidroponik",
+      "ringkas": "Kulit kuning keemasan, daging putih, renyah dan juicy.",
+      "poin": [
+        "Brix minimal 13%, rata-rata di atas 14%",
+        "Berat rata-rata ±1,5 kg per buah",
+        "Tahan hingga ±1 bulan, tergantung cara penyimpanan"
+      ],
+      "status": "Tersedia",
+      "pesan": "Halo Ranum Sae, saya mau pesan Melon Kirin (WohSae)."
+    },
+    {
+      "id": "QS-001",
+      "lini": "QupaSae",
+      "nama": "Buah potong siap santap",
+      "ringkas": "Buah potong dan yogurt dalam wadah, praktis untuk camilan.",
+      "poin": [
+        "Isi, varian, dan jadwal: tanya via WA"
+      ],
+      "status": "Tanya via WA",
+      "pesan": "Halo Ranum Sae, saya mau tanya buah potong QupaSae."
+    }
+  ]
+}
