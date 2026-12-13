@@ -112,7 +112,7 @@ footer{text-align:center;font-size:13px;color:var(--abu);padding:0 18px 32px}
   <p class="muncul" style="--t:.1s">Melon Kirin premium hidroponik dan buah potong di Jogja. Ambil sendiri atau diantar.</p>
 </header>
 <main>
-  <a class="kanal muncul" style="--t:.15s" href="melon-kirin/">
+  <a class="kanal muncul" style="--t:.15s" href="https://s.id/searanum-kirin">
     <img src="img/kanal-kirin.jpg" alt="Melon Kirin kuning keemasan di greenhouse">
     <span class="label">Kanal Melon Kirin</span>
     <div class="teks">
@@ -123,12 +123,12 @@ footer{text-align:center;font-size:13px;color:var(--abu);padding:0 18px 32px}
   </a>
 
   <nav class="tombol" aria-label="Tautan utama">
-    <a class="utama muncul" style="--t:.2s" id="wa-utama" href="https://wa.me/6285781802382">
+    <a class="utama muncul" style="--t:.2s" id="wa-utama" href="https://s.id/whatsapps-a">
       <span class="ik" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 20.5l1.6-5.3A8.5 8.5 0 1 1 21 11.5Z"/></svg></span>
       <div>Pesan via WhatsApp<span class="sub" id="wa-tampil">0857-8180-2382 · tanya stok, ongkir, dan cara bayar</span></div>
       <span class="ke" aria-hidden="true">→</span>
     </a>
-    <a class="muncul" style="--t:.25s" id="wa-grosir" href="https://wa.me/6285781802382">
+    <a class="muncul" style="--t:.25s" id="wa-grosir" href="https://s.id/whatsapps-a">
       <span class="ik" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-2 11H5L3 9Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></span>
       <div>HOREKA, grosir, dan B2B<span class="sub">Hotel, restoran, kafe, toko buah, dan katering. Minta sampel.</span></div>
       <span class="ke" aria-hidden="true">→</span>
@@ -184,18 +184,12 @@ footer{text-align:center;font-size:13px;color:var(--abu);padding:0 18px 32px}
   function amati(node) { if (io) io.observe(node); else node.classList.add('tampil'); }
   document.querySelectorAll('.muncul').forEach(amati);
 
-  function pasangTombol(nomor) {
-    document.getElementById('wa-utama').href = waLink(nomor, 'Halo Ranum Sae, saya mau pesan Melon Kirin.');
-    document.getElementById('wa-grosir').href = waLink(nomor, 'Halo Ranum Sae, saya mau tanya penawaran HOREKA/grosir dan sampel Melon Kirin.');
-  }
-  pasangTombol(WA);
 
   fetch('produk.json', { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (data) {
       var k = data.kontak || {};
       var nomor = /^\d{8,15}$/.test(k.wa || '') ? k.wa : WA;
-      pasangTombol(nomor);
       var wadah = document.getElementById('daftar-produk');
       wadah.textContent = '';
       (data.produk || []).forEach(function (p, i) {
